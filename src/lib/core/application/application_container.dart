@@ -26,6 +26,11 @@ import 'package:whph/core/application/features/tasks/services/abstraction/i_task
 import 'package:whph/core/application/features/tasks/services/abstraction/i_task_tag_repository.dart';
 import 'package:whph/core/application/features/tasks/services/abstraction/i_task_time_record_repository.dart';
 import 'package:whph/core/application/features/tasks/tasks_registration.dart';
+import 'package:whph/core/application/features/teams/services/i_team_repository.dart';
+import 'package:whph/core/application/features/teams/services/i_team_member_repository.dart';
+import 'package:whph/core/application/features/teams/services/i_member_habit_record_repository.dart';
+import 'package:whph/core/application/features/teams/services/i_member_task_completion_repository.dart';
+import 'package:whph/core/application/features/teams/teams_registration.dart';
 import 'package:whph/core/application/features/widget/widget_registration.dart';
 import 'package:acore/acore.dart';
 import 'package:whph/core/application/features/settings/services/abstraction/i_setting_repository.dart';
@@ -74,6 +79,10 @@ void registerApplication(IContainer container) {
   final taskTimeRecordRepository = container.resolve<ITaskTimeRecordRepository>();
   final appUsageTimeRecordRepository = container
       .resolve<IAppUsageTimeRecordRepository>(); // Register Demo Data Service (conditionally based on environment)
+  final teamRepository = container.resolve<ITeamRepository>();
+  final teamMemberRepository = container.resolve<ITeamMemberRepository>();
+  final memberHabitRecordRepository = container.resolve<IMemberHabitRecordRepository>();
+  final memberTaskCompletionRepository = container.resolve<IMemberTaskCompletionRepository>();
   container.registerSingleton<IDemoDataService>((_) => DemoDataService(
         settingRepository: settingRepository,
         tagRepository: tagRepository,
@@ -172,4 +181,12 @@ void registerApplication(IContainer container) {
     noteTagRepository,
   );
   registerWidgetFeature(container, mediator);
+  registerTeamsFeature(
+    container,
+    mediator,
+    teamRepository,
+    teamMemberRepository,
+    memberHabitRecordRepository,
+    memberTaskCompletionRepository,
+  );
 }

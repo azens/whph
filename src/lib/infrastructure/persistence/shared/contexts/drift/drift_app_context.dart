@@ -48,6 +48,10 @@ import 'package:whph/infrastructure/persistence/features/tasks/repositories/task
 import 'package:whph/infrastructure/persistence/features/tasks/repositories/drift_task_status_repository.dart';
 import 'package:whph/infrastructure/persistence/features/tasks/repositories/drift_task_tag_repository.dart';
 import 'package:whph/infrastructure/persistence/features/tasks/repositories/drift_task_time_record_repository.dart';
+import 'package:whph/infrastructure/persistence/features/teams/repositories/team_repository.dart';
+import 'package:whph/infrastructure/persistence/features/teams/repositories/team_member_repository.dart';
+import 'package:whph/infrastructure/persistence/features/teams/repositories/member_habit_record_repository.dart';
+import 'package:whph/infrastructure/persistence/features/teams/repositories/member_task_completion_repository.dart';
 import 'package:whph/infrastructure/persistence/shared/contexts/drift/database_backup_service.dart';
 import 'package:whph/infrastructure/persistence/shared/contexts/drift/migrations/migrations.dart';
 
@@ -77,6 +81,10 @@ String databaseName = "${AppInfo.shortName.toLowerCase()}.db";
     TaskStatusTable,
     TaskTagTable,
     TaskTimeRecordTable,
+    TeamTable,
+    TeamMemberTable,
+    MemberHabitRecordTable,
+    MemberTaskCompletionTable,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -130,7 +138,7 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 35;
+  int get schemaVersion => 36;
 
   /// Validates migration version numbers
   void _validateMigrationVersions(int from, int to) {

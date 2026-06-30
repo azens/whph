@@ -16,6 +16,10 @@ import 'package:whph/core/application/features/tags/services/abstraction/i_tag_r
 import 'package:whph/core/application/features/tasks/services/abstraction/i_task_status_repository.dart';
 import 'package:whph/core/application/features/tasks/services/abstraction/i_task_tag_repository.dart';
 import 'package:whph/core/application/features/tasks/services/abstraction/i_task_time_record_repository.dart';
+import 'package:whph/core/application/features/teams/services/i_team_repository.dart';
+import 'package:whph/core/application/features/teams/services/i_team_member_repository.dart';
+import 'package:whph/core/application/features/teams/services/i_member_habit_record_repository.dart';
+import 'package:whph/core/application/features/teams/services/i_member_task_completion_repository.dart';
 import 'package:acore/acore.dart';
 import 'package:whph/core/application/features/app_usages/services/abstraction/i_app_usage_repository.dart';
 import 'package:whph/infrastructure/persistence/features/app_usages/repositories/drift_app_usage_ignore_rule_repository.dart';
@@ -37,6 +41,10 @@ import 'package:whph/infrastructure/persistence/features/tasks/repositories/task
 import 'package:whph/infrastructure/persistence/features/tasks/repositories/drift_task_status_repository.dart';
 import 'package:whph/infrastructure/persistence/features/tasks/repositories/drift_task_tag_repository.dart';
 import 'package:whph/infrastructure/persistence/features/tasks/repositories/drift_task_time_record_repository.dart';
+import 'package:whph/infrastructure/persistence/features/teams/repositories/team_repository.dart';
+import 'package:whph/infrastructure/persistence/features/teams/repositories/team_member_repository.dart';
+import 'package:whph/infrastructure/persistence/features/teams/repositories/member_habit_record_repository.dart';
+import 'package:whph/infrastructure/persistence/features/teams/repositories/member_task_completion_repository.dart';
 import 'package:whph/infrastructure/persistence/shared/contexts/drift/drift_app_context.dart';
 
 void registerPersistence(IContainer container) {
@@ -62,4 +70,8 @@ void registerPersistence(IContainer container) {
   container.registerSingleton<ITaskStatusRepository>((_) => DriftTaskStatusRepository());
   container.registerSingleton<ITaskTagRepository>((_) => DriftTaskTagRepository());
   container.registerSingleton<ITaskTimeRecordRepository>((_) => DriftTaskTimeRecordRepository());
+  container.registerSingleton<ITeamRepository>((_) => TeamRepository());
+  container.registerSingleton<ITeamMemberRepository>((_) => TeamMemberRepository());
+  container.registerSingleton<IMemberHabitRecordRepository>((_) => MemberHabitRecordRepository());
+  container.registerSingleton<IMemberTaskCompletionRepository>((_) => MemberTaskCompletionRepository());
 }

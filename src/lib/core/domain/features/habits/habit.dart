@@ -25,6 +25,12 @@ class Habit extends BaseEntity<String> {
   // Custom order for sorting
   double order = 0.0;
 
+  // Team related fields
+  String? teamId;
+  String? ownerId;
+
+  bool get isTeamHabit => teamId != null;
+
   Habit({
     required super.id,
     required super.createdDate,
@@ -42,6 +48,8 @@ class Habit extends BaseEntity<String> {
     this.periodDays = 1,
     this.dailyTarget,
     this.order = 0.0,
+    this.teamId,
+    this.ownerId,
   });
 
   // REMINDER RELATED METHODS
@@ -177,6 +185,8 @@ class Habit extends BaseEntity<String> {
         'periodDays': periodDays,
         'dailyTarget': dailyTarget,
         'order': order,
+        'teamId': teamId,
+        'ownerId': ownerId,
       };
 
   factory Habit.fromJson(Map<String, dynamic> json) {
@@ -227,6 +237,8 @@ class Habit extends BaseEntity<String> {
       periodDays: periodDays,
       dailyTarget: dailyTarget,
       order: order,
+      teamId: json['teamId'] as String?,
+      ownerId: json['ownerId'] as String?,
     );
   }
 }

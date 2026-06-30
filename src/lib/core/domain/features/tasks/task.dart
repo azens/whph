@@ -94,6 +94,12 @@ class Task extends BaseEntity<String> {
   // Advanced Recurrence Configuration
   RecurrenceConfiguration? recurrenceConfiguration;
 
+  // Team related fields
+  String? teamId;
+  String? ownerId;
+
+  bool get isTeamTask => teamId != null;
+
   bool get isCompleted => completedAt != null;
 
   void markCompleted() {
@@ -131,6 +137,8 @@ class Task extends BaseEntity<String> {
     this.recurrenceCount,
     this.recurrenceParentId,
     this.recurrenceConfiguration,
+    this.teamId,
+    this.ownerId,
   });
 
   /// Set recurrence days from a list of WeekDay enum values
@@ -169,6 +177,8 @@ class Task extends BaseEntity<String> {
         'recurrenceParentId': recurrenceParentId,
         'recurrenceConfiguration':
             recurrenceConfiguration != null ? JsonMapper.serialize(recurrenceConfiguration) : null,
+        'teamId': teamId,
+        'ownerId': ownerId,
       };
 
   /// Sentinel value to distinguish "not provided" from "explicitly null" in [copyWith].
@@ -206,6 +216,8 @@ class Task extends BaseEntity<String> {
     Object? recurrenceCount = _copyWithSentinel,
     Object? recurrenceParentId = _copyWithSentinel,
     Object? recurrenceConfiguration = _copyWithSentinel,
+    Object? teamId = _copyWithSentinel,
+    Object? ownerId = _copyWithSentinel,
   }) {
     return Task(
       id: id ?? this.id,
@@ -245,6 +257,8 @@ class Task extends BaseEntity<String> {
       recurrenceConfiguration: recurrenceConfiguration == _copyWithSentinel
           ? this.recurrenceConfiguration
           : recurrenceConfiguration as RecurrenceConfiguration?,
+      teamId: teamId == _copyWithSentinel ? this.teamId : teamId as String?,
+      ownerId: ownerId == _copyWithSentinel ? this.ownerId : ownerId as String?,
     );
   }
 
@@ -421,6 +435,8 @@ class Task extends BaseEntity<String> {
         recurrenceCount: recurrenceCount,
         recurrenceParentId: json['recurrenceParentId'] as String?,
         recurrenceConfiguration: recurrenceConfiguration,
+        teamId: json['teamId'] as String?,
+        ownerId: json['ownerId'] as String?,
       );
     } catch (e, stackTrace) {
       Logger.error('CRITICAL ERROR in Task.fromJson. JSON data keys: ${json.keys.toList()}',
